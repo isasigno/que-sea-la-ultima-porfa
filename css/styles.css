@@ -887,36 +887,71 @@ html,body{
 }
 /* ===== RESPONSIVE MOBILE ===== */
 @media (max-width: 600px){
-
+@media (max-width: 380px){
+  .title-group{
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vertical-label{
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+}
   body{
-    overflow-x: hidden; /* evita el scroll horizontal que "rompe" la página */
+    overflow-x: hidden;
   }
 
-  /* Portada */
+  /* PORTADA: pasa de posiciones absolutas a flujo normal */
+  .cover{
+    aspect-ratio: auto;
+    height: auto;
+    min-height: unset;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 50px 8% 40px;
+    text-align: center;
+  }
+
+  .curve-left, .curve-right{
+    display: none;
+  }
+
+  .byline{
+    position: static;
+    transform: none;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .content{
+    position: static;
+    height: auto;
+  }
+
+  .title-group{
+    flex-direction: row;
+    justify-content: center;
+    gap: 3vw;
+  }
+
   .big-title{
     font-size: clamp(42px, 12vw, 80px);
   }
+
   .vertical-label{
-    font-size: clamp(22px, 6vw, 36px);
+    font-size: clamp(20px, 6vw, 32px);
     letter-spacing: 2px;
   }
-  .byline{
-    top: 4%;
-    left: 50%;
-    transform: translateX(-50%);
-    flex-direction: column;
-    text-align: center;
-    gap: 2px;
-  }
+
   .footer{
+    position: static;
     flex-direction: column;
     gap: 10px;
-    align-items: flex-start;
   }
+
   .rule{ display:none; }
-  .curve-left, .curve-right{
-    width: 6%;
-  }
 
   /* Sobre mí */
   .about{
